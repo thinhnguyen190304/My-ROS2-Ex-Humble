@@ -5,7 +5,7 @@ echo Dang xoa thu muc RAC (build, install, log)...
 echo Nguoi nhan se tu tao lai chung khi chay setup.
 echo ---------------------------------------------------
 
-cd ros2_ws
+cd /d "%~dp0ros2_ws"
 if exist build (
     rmdir /s /q build
     echo Da xoa build.

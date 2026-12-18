@@ -1,9 +1,9 @@
 @echo off
 color 0B
-title --- REMOTE LAI XE + GAP DO ---
+title --- REMOTE LAI XE (simple_control.py) ---
 cls
 echo ========================================================
-echo        REMOTE LAI XE & GIAO DO (Sieu Cap Vip Pro)
+echo        REMOTE LAI XE (simple_control.py)
 echo ========================================================
 echo.
 echo    [ U ]      [ I ]      [ O ]
@@ -13,22 +13,14 @@ echo         \     ^|     /
 echo  [ J ] ---( VO LANG )--- [ L ]
 echo (Xoay Trai)         (Xoay Phai)
 echo               ^|
-echo               ^|
 echo             [ , ]
 echo            (Di Lui)
 echo.
-echo --------------------------------------------------------
-echo         CANH TAY ROBOT (MAY GAP)
-echo --------------------------------------------------------
-echo    [ T ] : Vai LEN       [ Y ] : Khuyu LEN
-echo    [ G ] : Vai XUONG     [ H ] : Khuyu XUONG
+echo    [ 1 ] Cham   [ 2 ] Vua   [ 3 ] Nhanh   [ K ] Dung
+echo    [ CTRL+C ] Thoat
 echo.
-echo    [ R ] : MO KEP (Nha do)
-echo    [ F ] : DONG KEP (Gap do)
-echo.
-echo    [ V ] : Reset tay ve vi tri ban dau
+echo  LUU Y: Canh tay dieu khien rieng bang control_arm_keyboard.bat
+echo  QUAN TRONG: Click chuot vao cua so nay truoc khi bam phim!
 echo.
 echo ========================================================
-echo  QUAN TRONG: Click chuot vao day truoc khi bam phim!
-echo.
-wsl -d Ubuntu-22.04 -- bash -c "source /opt/ros/humble/setup.bash && python3 /mnt/d/Documents/ROS2_Course_Projects_Learn/bt6/simple_control.py"
+call "%~dp0ros_wsl.bat" robot

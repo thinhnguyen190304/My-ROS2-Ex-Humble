@@ -1,14 +1,17 @@
 @echo off
-title --- SUPER ARM CONTROL (KEYBOARD) ---
+title --- ARM CONTROL (KEYBOARD, arm_teleop.py) ---
 color 0A
 cls
 echo ========================================================
-echo       BANG DIEU KHIEN CANH TAY TU DO (KEYBOARD)
+echo       BANG DIEU KHIEN CANH TAY (KEYBOARD)
 echo ========================================================
 echo.
-echo DANG KHOI DONG... 
-echo (Luu ý: Phải bấm chuột vào cửa sổ này thì mới điều khiển được nhé!)
+echo   w / s : Vai LEN / XUONG
+echo   a / d : Khuyu CO / DUOI
+echo   o / c : Ban gap MO / DONG
+echo   g / h : GAP (attach) / NHA (detach) vat
 echo.
+echo   Click chuot vao cua so nay truoc khi bam phim!
+echo   CTRL+C de thoat.
 echo ========================================================
-wsl -d Ubuntu-22.04 -- bash -c "source /opt/ros/humble/setup.bash && source /mnt/d/Documents/ROS2_Course_Projects_Learn/bt6/ros2_ws/install/setup.bash && python3 /mnt/d/Documents/ROS2_Course_Projects_Learn/bt6/ros2_ws/src/my_robot_bringup/scripts/arm_teleop.py"
-pause
+call "%~dp0ros_wsl.bat" arm

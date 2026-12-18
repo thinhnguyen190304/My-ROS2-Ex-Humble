@@ -1,5 +1,5 @@
 @echo off
-title --- MOVEIT ARM CONTROL ---
+title --- MOVEIT ARM CONTROL (RViz) ---
 color 0D
 cls
 echo ========================================================
@@ -12,9 +12,7 @@ echo 2. Ben trai panel "Motion Planning", chon tab "Planning".
 echo 3. Dung chuot keo cac "Interactive Markers" (vong tron mau)
 echo    dau canh tay de chon vi tri moi.
 echo 4. Bam nut "Plan" de tinh toan duong di.
-echo 5. Bam nut "Execute" de robot thuc hien (neu simulation dang chay).
+echo 5. Bam nut "Execute" de robot thuc hien (khi simulation dang chay).
 echo.
 echo ========================================================
-echo.
-wsl -d Ubuntu-22.04 -- bash -c "source /opt/ros/humble/setup.bash && source /mnt/d/Documents/ROS2_Course_Projects_Learn/bt6/ros2_ws/install/setup.bash && ros2 launch my_robot_moveit_config moveit.launch.py"
-pause
+call "%~dp0ros_wsl.bat" arm-moveit

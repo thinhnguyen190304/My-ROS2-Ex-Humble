@@ -1,2 +1,30 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Scripts / code (LF) — tránh lỗi CRLF khi chạy .sh trong WSL/Linux
+*.sh text eol=lf
+*.bash text eol=lf
+*.py text eol=lf
+*.xacro text eol=lf
+*.urdf text eol=lf
+*.world text eol=lf
+*.sdf text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.xml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+
+# Windows batch scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary media / documents
+*.pptx binary
+*.pdf binary
+*.webm binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.zip binary

@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
+import subprocess
+import sys
+from pathlib import Path
+
 import rclpy
+import select
+import termios
+import tty
 from rclpy.node import Node
-from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 from sensor_msgs.msg import JointState
 from std_msgs.msg import Header
-import sys, select, termios, tty
+from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
+
+GRASP_SCRIPT = Path(__file__).resolve().parent / "grasp_logic.py"
 
 msg = """
 ========================================================
@@ -106,11 +114,9 @@ def main():
             elif key == 'c':
                 node.send_gripper_cmd(0.0)
             elif key == 'g':
-                import subprocess
-                subprocess.run(["python3", "/mnt/d/Documents/ROS2_Course_Projects_Learn/bt6/ros2_ws/src/my_robot_bringup/scripts/grasp_logic.py", "attach"])
+                subprocess.run([sys.executable, str(GRASP_SCRIPT), "attach"])
             elif key == 'h':
-                import subprocess
-                subprocess.run(["python3", "/mnt/d/Documents/ROS2_Course_Projects_Learn/bt6/ros2_ws/src/my_robot_bringup/scripts/grasp_logic.py", "detach"])
+                subprocess.run([sys.executable, str(GRASP_SCRIPT), "detach"])
             elif key == '\x03': # Ctrl+C
                 break
             
