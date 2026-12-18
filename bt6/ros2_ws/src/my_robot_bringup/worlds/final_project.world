@@ -1,6 +1,12 @@
-<sdf version='1.7'>
-  <world name='default'>
-    <light name='sun' type='directional'>
+<sdf version="1.9">
+  <world name="default">
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <light name="sun" type="directional">
       <cast_shadows>1</cast_shadows>
       <pose>0 0 10 0 -0 0</pose>
       <diffuse>0.8 0.8 0.8 1</diffuse>
@@ -12,16 +18,12 @@
         <quadratic>0.001</quadratic>
       </attenuation>
       <direction>-0.5 0.1 -0.9</direction>
-      <spot>
-        <inner_angle>0</inner_angle>
-        <outer_angle>0</outer_angle>
-        <falloff>0</falloff>
-      </spot>
     </light>
-    <model name='ground_plane'>
+    <model name="ground_plane">
+      <pose>0 0 0 0 -0 0</pose>
       <static>1</static>
-      <link name='link'>
-        <collision name='collision'>
+      <link name="link">
+        <collision name="collision">
           <geometry>
             <plane>
               <normal>0 0 1</normal>
@@ -35,17 +37,17 @@
                 <mu2>50</mu2>
               </ode>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
             </friction>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
           </surface>
           <max_contacts>10</max_contacts>
         </collision>
-        <visual name='visual'>
+        <visual name="visual">
           <cast_shadows>0</cast_shadows>
           <geometry>
             <plane>
@@ -54,10 +56,9 @@
             </plane>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Grey</name>
-            </script>
+            <ambient>0.3 0.3 0.3 1</ambient>
+            <diffuse>0.5 0.5 0.5 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
         </visual>
         <self_collide>0</self_collide>
@@ -67,21 +68,16 @@
     </model>
     <gravity>0 0 -9.8</gravity>
     <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
-    <atmosphere type='adiabatic'/>
-    <physics type='ode'>
+    <atmosphere type="adiabatic" />
+    <physics name="1ms" type="ignored">
       <max_step_size>0.001</max_step_size>
       <real_time_factor>1</real_time_factor>
-      <real_time_update_rate>1000</real_time_update_rate>
     </physics>
     <scene>
       <ambient>0.4 0.4 0.4 1</ambient>
       <background>0.7 0.7 0.7 1</background>
       <shadows>1</shadows>
     </scene>
-    <audio>
-      <device>default</device>
-    </audio>
-    <wind/>
     <spherical_coordinates>
       <surface_model>EARTH_WGS84</surface_model>
       <latitude_deg>0</latitude_deg>
@@ -89,13 +85,13 @@
       <elevation>0</elevation>
       <heading_deg>0</heading_deg>
     </spherical_coordinates>
-    <model name='bookshelf'>
+    <model name="bookshelf">
       <static>1</static>
-      <link name='link'>
+      <link name="link">
         <inertial>
           <mass>1</mass>
         </inertial>
-        <collision name='back'>
+        <collision name="back">
           <pose>0 0.005 0.6 0 -0 0</pose>
           <geometry>
             <box>
@@ -105,18 +101,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='visual1'>
+        <visual name="visual1">
           <pose>0 0.005 0.6 0 -0 0</pose>
           <geometry>
             <box>
@@ -124,13 +120,12 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
         </visual>
-        <collision name='left_side'>
+        <collision name="left_side">
           <pose>0.45 -0.195 0.6 0 -0 0</pose>
           <geometry>
             <box>
@@ -140,18 +135,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='visual2'>
+        <visual name="visual2">
           <pose>0.45 -0.195 0.6 0 -0 0</pose>
           <geometry>
             <box>
@@ -159,13 +154,12 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
         </visual>
-        <collision name='right_side'>
+        <collision name="right_side">
           <pose>-0.45 -0.195 0.6 0 -0 0</pose>
           <geometry>
             <box>
@@ -175,18 +169,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='visual3'>
+        <visual name="visual3">
           <pose>-0.45 -0.195 0.6 0 -0 0</pose>
           <geometry>
             <box>
@@ -194,13 +188,12 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
         </visual>
-        <collision name='bottom'>
+        <collision name="bottom">
           <pose>0 -0.195 0.03 0 -0 0</pose>
           <geometry>
             <box>
@@ -210,18 +203,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='visual4'>
+        <visual name="visual4">
           <pose>0 -0.195 0.03 0 -0 0</pose>
           <geometry>
             <box>
@@ -229,13 +222,12 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
         </visual>
-        <collision name='top'>
+        <collision name="top">
           <pose>0 -0.195 1.19 0 -0 0</pose>
           <geometry>
             <box>
@@ -245,18 +237,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='visual5'>
+        <visual name="visual5">
           <pose>0 -0.195 1.19 0 -0 0</pose>
           <geometry>
             <box>
@@ -264,13 +256,12 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
         </visual>
-        <collision name='low_shelf'>
+        <collision name="low_shelf">
           <pose>0 -0.195 0.43 0 -0 0</pose>
           <geometry>
             <box>
@@ -280,18 +271,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='visual6'>
+        <visual name="visual6">
           <pose>0 -0.195 0.43 0 -0 0</pose>
           <geometry>
             <box>
@@ -299,13 +290,12 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
         </visual>
-        <collision name='high_shelf'>
+        <collision name="high_shelf">
           <pose>0 -0.195 0.8 0 -0 0</pose>
           <geometry>
             <box>
@@ -315,18 +305,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='visual7'>
+        <visual name="visual7">
           <pose>0 -0.195 0.8 0 -0 0</pose>
           <geometry>
             <box>
@@ -334,20 +324,19 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
         </visual>
         <self_collide>0</self_collide>
         <enable_wind>0</enable_wind>
         <kinematic>0</kinematic>
       </link>
-      <pose>0.200341 2.73853 0 0 -0 0</pose>
+      <pose>0.101763 2.69183 0 0 -0 0</pose>
     </model>
-    <model name='bowl'>
-      <link name='link'>
+    <model name="bowl">
+      <link name="link">
         <inertial>
           <pose>0 0 0.05 0 -0 0</pose>
           <mass>0.5</mass>
@@ -360,7 +349,7 @@
             <izz>0.001</izz>
           </inertia>
         </inertial>
-        <collision name='collision'>
+        <collision name="collision">
           <pose>0 0 0.05 0 -0 0</pose>
           <geometry>
             <cylinder>
@@ -376,10 +365,10 @@
                 <kd>10</kd>
               </ode>
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
               <ode>
                 <mu>100</mu>
@@ -388,22 +377,23 @@
             </friction>
           </surface>
         </collision>
-        <visual name='visual'>
+        <visual name="visual">
           <geometry>
-            <mesh>
-              <uri>model://bowl/meshes/bowl.dae</uri>
-            </mesh>
+            <cylinder>
+              <radius>0.098</radius>
+              <length>0.1</length>
+            </cylinder>
           </geometry>
         </visual>
         <self_collide>0</self_collide>
         <enable_wind>0</enable_wind>
         <kinematic>0</kinematic>
       </link>
-      <pose>1.21483 0.318115 0 0 -0 0</pose>
+      <pose>1.21483 0.318115 -3e-06 3.4e-05 3.4e-05 -0</pose>
     </model>
-    <model name='cabinet'>
+    <model name="cabinet">
       <static>1</static>
-      <link name='cabinet_bottom_plate'>
+      <link name="cabinet_bottom_plate">
         <inertial>
           <pose>0 0 -1 0 -0 0</pose>
           <inertia>
@@ -416,7 +406,7 @@
           </inertia>
           <mass>25</mass>
         </inertial>
-        <collision name='cabinet_bottom_plate_geom'>
+        <collision name="cabinet_bottom_plate_geom">
           <pose>0 0 0.01 0 -0 0</pose>
           <geometry>
             <box>
@@ -426,18 +416,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='cabinet_bottom_plate_geom_visual'>
+        <visual name="cabinet_bottom_plate_geom_visual">
           <pose>0 0 0.01 0 -0 0</pose>
           <geometry>
             <box>
@@ -445,13 +435,12 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
         </visual>
-        <collision name='cabinet_bottom_plate_geom_cabinet_back_plate'>
+        <collision name="cabinet_bottom_plate_geom_cabinet_back_plate">
           <pose>0.235 0 0.51 0 -0 0</pose>
           <geometry>
             <box>
@@ -461,18 +450,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='cabinet_bottom_plate_geom_cabinet_back_plate_visual'>
+        <visual name="cabinet_bottom_plate_geom_cabinet_back_plate_visual">
           <pose>0.235 0 0.51 0 -0 0</pose>
           <geometry>
             <box>
@@ -480,13 +469,12 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
         </visual>
-        <collision name='cabinet_bottom_plate_geom_cabinet_left_plate'>
+        <collision name="cabinet_bottom_plate_geom_cabinet_left_plate">
           <pose>0 0.235 0.51 0 -0 0</pose>
           <geometry>
             <box>
@@ -496,18 +484,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='cabinet_bottom_plate_geom_cabinet_left_plate_visual'>
+        <visual name="cabinet_bottom_plate_geom_cabinet_left_plate_visual">
           <pose>0 0.235 0.51 0 -0 0</pose>
           <geometry>
             <box>
@@ -515,13 +503,12 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
         </visual>
-        <collision name='cabinet_bottom_plate_geom_cabinet_middle_plate'>
+        <collision name="cabinet_bottom_plate_geom_cabinet_middle_plate">
           <pose>0 0 0.51 0 -0 0</pose>
           <geometry>
             <box>
@@ -531,18 +518,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='cabinet_bottom_plate_geom_cabinet_middle_plate_visual'>
+        <visual name="cabinet_bottom_plate_geom_cabinet_middle_plate_visual">
           <pose>0 0 0.51 0 -0 0</pose>
           <geometry>
             <box>
@@ -550,13 +537,12 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
         </visual>
-        <collision name='cabinet_bottom_plate_geom_cabinet_right_plate'>
+        <collision name="cabinet_bottom_plate_geom_cabinet_right_plate">
           <pose>0 -0.235 0.51 0 -0 0</pose>
           <geometry>
             <box>
@@ -566,18 +552,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='cabinet_bottom_plate_geom_cabinet_right_plate_visual'>
+        <visual name="cabinet_bottom_plate_geom_cabinet_right_plate_visual">
           <pose>0 -0.235 0.51 0 -0 0</pose>
           <geometry>
             <box>
@@ -585,13 +571,12 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
         </visual>
-        <collision name='cabinet_bottom_plate_geom_cabinet_top_plate'>
+        <collision name="cabinet_bottom_plate_geom_cabinet_top_plate">
           <pose>0 0 1.01 0 -0 0</pose>
           <geometry>
             <box>
@@ -601,18 +586,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='cabinet_bottom_plate_geom_cabinet_top_plate_visual'>
+        <visual name="cabinet_bottom_plate_geom_cabinet_top_plate_visual">
           <pose>0 0 1.01 0 -0 0</pose>
           <geometry>
             <box>
@@ -620,23 +605,22 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
         </visual>
         <self_collide>0</self_collide>
         <enable_wind>0</enable_wind>
         <kinematic>0</kinematic>
       </link>
-      <pose>-0.563715 -1.62199 0 0 -0 0</pose>
+      <pose>-0.563715 -1.62199 0 0 -0 1.40258</pose>
     </model>
-    <model name='test'>
-      <pose>4.87 1.4945 0 0 -0 0</pose>
-      <link name='Wall_1'>
+    <model name="test">
+      <pose>4.86771 0.932351 0 0 -0 0</pose>
+      <link name="Wall_1">
         <pose>-9.3 0.0005 0 0 -0 1.5708</pose>
-        <visual name='Wall_1_Visual_0'>
+        <visual name="Wall_1_Visual_0">
           <pose>-1.51993 0 1.25 0 -0 0</pose>
           <geometry>
             <box>
@@ -644,17 +628,16 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
             <ambient>1 1 1 1</ambient>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
           <meta>
             <layer>0</layer>
           </meta>
         </visual>
-        <collision name='Wall_1_Collision_0'>
+        <collision name="Wall_1_Collision_0">
           <geometry>
             <box>
               <size>4.96014 0.15 2.5</size>
@@ -664,18 +647,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='Wall_1_Visual_1'>
+        <visual name="Wall_1_Visual_1">
           <pose>2.48007 0 0.25 0 -0 0</pose>
           <geometry>
             <box>
@@ -683,17 +666,16 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
             <ambient>1 1 1 1</ambient>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
           <meta>
             <layer>0</layer>
           </meta>
         </visual>
-        <collision name='Wall_1_Collision_1'>
+        <collision name="Wall_1_Collision_1">
           <geometry>
             <box>
               <size>3.03986 0.15 0.5</size>
@@ -703,18 +685,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='Wall_1_Visual_2'>
+        <visual name="Wall_1_Visual_2">
           <pose>2.88007 0 1.5 0 -0 0</pose>
           <geometry>
             <box>
@@ -722,17 +704,16 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
             <ambient>1 1 1 1</ambient>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
           <meta>
             <layer>0</layer>
           </meta>
         </visual>
-        <collision name='Wall_1_Collision_2'>
+        <collision name="Wall_1_Collision_2">
           <geometry>
             <box>
               <size>2.23986 0.15 2</size>
@@ -742,18 +723,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='Wall_1_Visual_3'>
+        <visual name="Wall_1_Visual_3">
           <pose>1.36014 0 1.9 0 -0 0</pose>
           <geometry>
             <box>
@@ -761,17 +742,16 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
             <ambient>1 1 1 1</ambient>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
           <meta>
             <layer>0</layer>
           </meta>
         </visual>
-        <collision name='Wall_1_Collision_3'>
+        <collision name="Wall_1_Collision_3">
           <geometry>
             <box>
               <size>0.8 0.15 1.2</size>
@@ -781,14 +761,14 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
@@ -796,9 +776,9 @@
         <enable_wind>0</enable_wind>
         <kinematic>0</kinematic>
       </link>
-      <link name='Wall_3'>
+      <link name="Wall_3">
         <pose>0 3.9255 0 0 -0 0</pose>
-        <visual name='Wall_3_Visual_0'>
+        <visual name="Wall_3_Visual_0">
           <pose>-7.19265 0 1.25 0 -0 0</pose>
           <geometry>
             <box>
@@ -806,17 +786,16 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
             <ambient>1 1 1 1</ambient>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
           <meta>
             <layer>0</layer>
           </meta>
         </visual>
-        <collision name='Wall_3_Collision_0'>
+        <collision name="Wall_3_Collision_0">
           <geometry>
             <box>
               <size>4.36471 0.15 2.5</size>
@@ -826,18 +805,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='Wall_3_Visual_1'>
+        <visual name="Wall_3_Visual_1">
           <pose>2.63235 0 1.25 0 -0 0</pose>
           <geometry>
             <box>
@@ -845,17 +824,16 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
             <ambient>1 1 1 1</ambient>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
           <meta>
             <layer>0</layer>
           </meta>
         </visual>
-        <collision name='Wall_3_Collision_1'>
+        <collision name="Wall_3_Collision_1">
           <geometry>
             <box>
               <size>13.4853 0.15 2.5</size>
@@ -865,18 +843,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='Wall_3_Visual_2'>
+        <visual name="Wall_3_Visual_2">
           <pose>-4.56029 0 2.25 0 -0 0</pose>
           <geometry>
             <box>
@@ -884,17 +862,16 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
             <ambient>1 1 1 1</ambient>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
           <meta>
             <layer>0</layer>
           </meta>
         </visual>
-        <collision name='Wall_3_Collision_2'>
+        <collision name="Wall_3_Collision_2">
           <geometry>
             <box>
               <size>0.9 0.15 0.5</size>
@@ -904,14 +881,14 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
@@ -919,9 +896,9 @@
         <enable_wind>0</enable_wind>
         <kinematic>0</kinematic>
       </link>
-      <link name='Wall_4'>
+      <link name="Wall_4">
         <pose>9.3 0.1255 0 0 -0 -1.5708</pose>
-        <visual name='Wall_4_Visual_0'>
+        <visual name="Wall_4_Visual_0">
           <pose>-2.02357 0 1.25 0 -0 0</pose>
           <geometry>
             <box>
@@ -929,17 +906,16 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
             <ambient>1 1 1 1</ambient>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
           <meta>
             <layer>0</layer>
           </meta>
         </visual>
-        <collision name='Wall_4_Collision_0'>
+        <collision name="Wall_4_Collision_0">
           <geometry>
             <box>
               <size>3.70287 0.15 2.5</size>
@@ -949,18 +925,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='Wall_4_Visual_1'>
+        <visual name="Wall_4_Visual_1">
           <pose>1.85143 0 0.25 0 -0 0</pose>
           <geometry>
             <box>
@@ -968,17 +944,16 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
             <ambient>1 1 1 1</ambient>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
           <meta>
             <layer>0</layer>
           </meta>
         </visual>
-        <collision name='Wall_4_Collision_1'>
+        <collision name="Wall_4_Collision_1">
           <geometry>
             <box>
               <size>4.04713 0.15 0.5</size>
@@ -988,18 +963,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='Wall_4_Visual_2'>
+        <visual name="Wall_4_Visual_2">
           <pose>2.25143 0 1.5 0 -0 0</pose>
           <geometry>
             <box>
@@ -1007,17 +982,16 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
             <ambient>1 1 1 1</ambient>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
           <meta>
             <layer>0</layer>
           </meta>
         </visual>
-        <collision name='Wall_4_Collision_2'>
+        <collision name="Wall_4_Collision_2">
           <geometry>
             <box>
               <size>3.24713 0.15 2</size>
@@ -1027,18 +1001,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='Wall_4_Visual_3'>
+        <visual name="Wall_4_Visual_3">
           <pose>0.22787 0 1.9 0 -0 0</pose>
           <geometry>
             <box>
@@ -1046,17 +1020,16 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
             <ambient>1 1 1 1</ambient>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
           <meta>
             <layer>0</layer>
           </meta>
         </visual>
-        <collision name='Wall_4_Collision_3'>
+        <collision name="Wall_4_Collision_3">
           <geometry>
             <box>
               <size>0.8 0.15 1.2</size>
@@ -1066,14 +1039,14 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
@@ -1081,9 +1054,9 @@
         <enable_wind>0</enable_wind>
         <kinematic>0</kinematic>
       </link>
-      <link name='Wall_5'>
+      <link name="Wall_5">
         <pose>0 -3.7995 0 0 -0 -3.12815</pose>
-        <visual name='Wall_5_Visual_0'>
+        <visual name="Wall_5_Visual_0">
           <pose>-4.68137 0 1.25 0 -0 0</pose>
           <geometry>
             <box>
@@ -1091,17 +1064,16 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
             <ambient>1 1 1 1</ambient>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
           <meta>
             <layer>0</layer>
           </meta>
         </visual>
-        <collision name='Wall_5_Collision_0'>
+        <collision name="Wall_5_Collision_0">
           <geometry>
             <box>
               <size>9.38895 0.15 2.5</size>
@@ -1111,18 +1083,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='Wall_5_Visual_1'>
+        <visual name="Wall_5_Visual_1">
           <pose>5.14447 0 1.25 0 -0 0</pose>
           <geometry>
             <box>
@@ -1130,17 +1102,16 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
             <ambient>1 1 1 1</ambient>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
           <meta>
             <layer>0</layer>
           </meta>
         </visual>
-        <collision name='Wall_5_Collision_1'>
+        <collision name="Wall_5_Collision_1">
           <geometry>
             <box>
               <size>8.46273 0.15 2.5</size>
@@ -1150,18 +1121,18 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
-        <visual name='Wall_5_Visual_2'>
+        <visual name="Wall_5_Visual_2">
           <pose>0.46311 0 2.25 0 -0 0</pose>
           <geometry>
             <box>
@@ -1169,17 +1140,16 @@
             </box>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Wood</name>
-            </script>
             <ambient>1 1 1 1</ambient>
+            <ambient>0.35 0.22 0.12 1</ambient>
+            <diffuse>0.55 0.35 0.2 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
           </material>
           <meta>
             <layer>0</layer>
           </meta>
         </visual>
-        <collision name='Wall_5_Collision_2'>
+        <collision name="Wall_5_Collision_2">
           <geometry>
             <box>
               <size>0.9 0.15 0.5</size>
@@ -1189,14 +1159,14 @@
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
-              <ode/>
+              <ode />
             </contact>
-            <bounce/>
+            <bounce />
             <friction>
               <torsional>
-                <ode/>
+                <ode />
               </torsional>
-              <ode/>
+              <ode />
             </friction>
           </surface>
         </collision>
@@ -1206,89 +1176,5 @@
       </link>
       <static>1</static>
     </model>
-    <state world_name='default'>
-      <sim_time>410 102000000</sim_time>
-      <real_time>54 760868374</real_time>
-      <wall_time>1687942763 280904360</wall_time>
-      <iterations>54236</iterations>
-      <model name='bookshelf'>
-        <pose>0.101763 2.69183 0 0 -0 0</pose>
-        <scale>1 1 1</scale>
-        <link name='link'>
-          <pose>0.101763 2.69183 0 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name='bowl'>
-        <pose>1.21483 0.318115 -3e-06 3.4e-05 3.4e-05 -0</pose>
-        <scale>1 1 1</scale>
-        <link name='link'>
-          <pose>1.21483 0.318115 -3e-06 3.4e-05 3.4e-05 -0</pose>
-          <velocity>0 -0 0.000684 0.075943 0.075943 0</velocity>
-          <acceleration>2.93585 -2.93585 -0.18344 1.21499 -1.21505 3.14159</acceleration>
-          <wrench>0.293585 -0.293585 -0.018344 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name='cabinet'>
-        <pose>-0.563715 -1.62199 0 0 -0 1.40258</pose>
-        <scale>1 1 1</scale>
-        <link name='cabinet_bottom_plate'>
-          <pose>-0.563715 -1.62199 0 0 -0 1.40258</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name='ground_plane'>
-        <pose>0 0 0 0 -0 0</pose>
-        <scale>1 1 1</scale>
-        <link name='link'>
-          <pose>0 0 0 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name='test'>
-        <pose>4.86771 0.932351 0 0 -0 0</pose>
-        <scale>1 1 1</scale>
-        <link name='Wall_1'>
-          <pose>-4.43229 0.932851 0 0 -0 1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name='Wall_3'>
-          <pose>4.86771 4.85785 0 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name='Wall_4'>
-          <pose>14.1677 1.05785 0 0 0 -1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name='Wall_5'>
-          <pose>4.86771 -2.86715 0 0 0 -3.12815</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <light name='sun'>
-        <pose>0 0 10 0 -0 0</pose>
-      </light>
-    </state>
-    <gui fullscreen='0'>
-      <camera name='user_camera'>
-        <pose>3.48408 -9.54556 10.0851 0 0.847642 1.7042</pose>
-        <view_controller>orbit</view_controller>
-        <projection_type>perspective</projection_type>
-      </camera>
-    </gui>
   </world>
 </sdf>

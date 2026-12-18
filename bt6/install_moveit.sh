@@ -1,34 +1,23 @@
 #!/bin/bash
 echo "====================================================="
-echo "  INSTALLING MoveIt2 for ROS 2 Humble"
+echo "  INSTALLING MoveIt 2 for ROS 2 Jazzy"
 echo "====================================================="
 echo ""
 echo "This will install:"
-echo "  - MoveIt2 core packages"
-echo "  - MoveIt2 visual tools"
-echo "  - MoveIt2 planners (OMPL)"
+echo "  - MoveIt 2 core packages (move_group, kinematics, planners, moveit_configs_utils)"
+echo "  - RQT joint trajectory controller GUI"
 echo ""
-echo "Time required: ~15-20 minutes"
+echo "Time required: ~10-20 minutes"
 echo "-----------------------------------------------------"
 
-# Update package list
-echo "[1/4] Updating package list..."
+set -e
 sudo apt update
 
-# Install MoveIt2 core
-echo "[2/4] Installing MoveIt2 core..."
-sudo apt install -y ros-humble-moveit
+echo "[1/2] Installing MoveIt 2..."
+sudo apt install -y ros-jazzy-moveit
 
-# Install visual tools
-echo "[3/4] Installing visualization tools..."
-sudo apt install -y ros-humble-moveit-visual-tools
-sudo apt install -y ros-humble-moveit-ros-visualization
-
-# Install planners and plugins
-echo "[4/4] Installing planners and plugins..."
-sudo apt install -y ros-humble-moveit-planners
-sudo apt install -y ros-humble-moveit-simple-controller-manager
-sudo apt install -y ros-humble-pilz-industrial-motion-planner
+echo "[2/2] Installing RQT joint trajectory controller..."
+sudo apt install -y ros-jazzy-rqt-joint-trajectory-controller
 
 echo ""
 echo "====================================================="

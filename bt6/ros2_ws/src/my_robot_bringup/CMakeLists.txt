@@ -13,4 +13,12 @@ install(
   DESTINATION share/${PROJECT_NAME}/
 )
 
+# Cài teleop/grasp scripts để dùng được bằng `ros2 run my_robot_bringup <script>`
+install(
+  PROGRAMS
+    scripts/arm_teleop.py
+    scripts/grasp_logic.py
+  DESTINATION lib/${PROJECT_NAME}
+)
+
 ament_package()

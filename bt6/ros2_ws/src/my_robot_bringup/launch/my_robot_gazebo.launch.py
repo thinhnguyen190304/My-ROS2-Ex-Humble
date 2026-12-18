@@ -1,94 +1,143 @@
+"""Launch mô phỏng robot trong Gazebo Harmonic (ROS 2 Jazzy).
+
+Kiến trúc:
+    robot_state_publisher -> /robot_description
+    ros_gz_sim create     -> spawn my_robot + practice_box
+    ros_gz_bridge         -> clock, cmd_vel, odom, tf, joint_states, scan, camera_info
+    ros_gz_image          -> image_bridge cho /camera/image_raw
+    spawner               -> arm_controller, gripper_controller (gz_ros2_control)
+"""
+
 import os
-from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
-from launch.conditions import IfCondition
-from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration, Command
-from launch_ros.actions import Node
+
 from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, RegisterEventHandler
+from launch.event_handlers import OnProcessExit
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import Command, LaunchConfiguration
+from launch_ros.actions import Node
 from launch_ros.descriptions import ParameterValue
 
-def generate_launch_description():
-    # PATHS
-    pkg_description = get_package_share_directory('my_robot_description')
-    pkg_bringup = get_package_share_directory('my_robot_bringup')
-    pkg_gazebo_ros = get_package_share_directory('gazebo_ros')
 
-    # Arguments
+def generate_launch_description():
+    pkg_description = get_package_share_directory("my_robot_description")
+    pkg_bringup = get_package_share_directory("my_robot_bringup")
+    pkg_ros_gz_sim = get_package_share_directory("ros_gz_sim")
+
     world_arg = DeclareLaunchArgument(
-        'world',
-        default_value=os.path.join(pkg_bringup, 'worlds', 'final_project.world'),
-        description='Full path to world file'
+        "world",
+        default_value=os.path.join(pkg_bringup, "worlds", "final_project.world"),
+        description="Full path to Gazebo Harmonic world file",
     )
 
     # Robot State Publisher
-    xacro_file = os.path.join(pkg_description, 'urdf', 'my_robot.urdf.xacro')
-    robot_description_config = ParameterValue(Command(['xacro ', xacro_file]), value_type=str)
-    
-    params = {'robot_description': robot_description_config, 'use_sim_time': True}
+    xacro_file = os.path.join(pkg_description, "urdf", "my_robot.urdf.xacro")
+    robot_description = ParameterValue(Command(["xacro ", xacro_file]), value_type=str)
     node_robot_state_publisher = Node(
-        package='robot_state_publisher',
-        executable='robot_state_publisher',
-        output='screen',
-        parameters=[params]
+        package="robot_state_publisher",
+        executable="robot_state_publisher",
+        output="screen",
+        parameters=[{"robot_description": robot_description, "use_sim_time": True}],
     )
 
-    # Gazebo
+    # Gazebo Harmonic (gz sim)
     gazebo = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource([os.path.join(pkg_gazebo_ros, 'launch', 'gazebo.launch.py')]),
-        launch_arguments={'world': LaunchConfiguration('world')}.items()
+        PythonLaunchDescriptionSource(os.path.join(pkg_ros_gz_sim, "launch", "gz_sim.launch.py")),
+        launch_arguments={
+            "gz_args": ["-r -v 3 ", LaunchConfiguration("world")],
+            "on_exit_shutdown": "true",
+        }.items(),
     )
 
-    # Spawn Robot (Original Position)
-    spawn_entity = Node(
-        package='gazebo_ros',
-        executable='spawn_entity.py',
-        arguments=['-topic', 'robot_description', '-entity', 'my_robot', '-x', '0.0', '-y', '0.0', '-z', '0.1'],
-        output='screen'
-    )
-
-    # Spawn Practice Box (Near Robot)
-    spawn_box = Node(
-        package='gazebo_ros',
-        executable='spawn_entity.py',
+    # Cầu nối topic ROS 2 <-> Gazebo Transport
+    bridge = Node(
+        package="ros_gz_bridge",
+        executable="parameter_bridge",
+        output="screen",
         arguments=[
-            '-entity', 'practice_box',
-            '-file', os.path.join(pkg_description, 'urdf', 'practice_box.sdf'),
-            '-x', '0.7', '-y', '0.0', '-z', '0.1'
+            "/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock",
+            "/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist",
+            "/odom@nav_msgs/msg/Odometry[gz.msgs.Odometry",
+            "/tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V",
+            "/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model",
+            "/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan",
+            "/camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo",
         ],
-        output='screen'
+    )
+    image_bridge = Node(
+        package="ros_gz_image",
+        executable="image_bridge",
+        arguments=["/camera/image_raw"],
+        output="screen",
     )
 
-    # Joint State Broadcaster
-    joint_state_broadcaster_spawner = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=["joint_state_broadcaster"],
-        parameters=[{'use_sim_time': True}]
+    # Spawn robot (đọc URDF từ topic /robot_description)
+    spawn_robot = Node(
+        package="ros_gz_sim",
+        executable="create",
+        output="screen",
+        arguments=[
+            "-topic",
+            "robot_description",
+            "-name",
+            "my_robot",
+            "-x",
+            "0.0",
+            "-y",
+            "0.0",
+            "-z",
+            "0.1",
+        ],
     )
 
-    # Arm Controller
+    # Spawn practice box (vật màu đỏ để minh họa gắp)
+    spawn_box = Node(
+        package="ros_gz_sim",
+        executable="create",
+        output="screen",
+        arguments=[
+            "-name",
+            "practice_box",
+            "-file",
+            os.path.join(pkg_description, "urdf", "practice_box.sdf"),
+            "-x",
+            "0.7",
+            "-y",
+            "0.0",
+            "-z",
+            "0.1",
+        ],
+    )
+
+    # Controller spawner (gz_ros2_control). /joint_states đã do bridge đảm nhiệm nên
+    # không cần joint_state_broadcaster.
     arm_controller_spawner = Node(
         package="controller_manager",
         executable="spawner",
         arguments=["arm_controller"],
-        parameters=[{'use_sim_time': True}]
+        output="screen",
     )
-
-    # Gripper Controller
     gripper_controller_spawner = Node(
         package="controller_manager",
         executable="spawner",
         arguments=["gripper_controller"],
-        parameters=[{'use_sim_time': True}]
+        output="screen",
     )
 
-    return LaunchDescription([
-        world_arg,
-        node_robot_state_publisher,
-        gazebo,
-        spawn_entity,
-        joint_state_broadcaster_spawner,
-        arm_controller_spawner,
-        gripper_controller_spawner
-    ])
+    return LaunchDescription(
+        [
+            world_arg,
+            node_robot_state_publisher,
+            gazebo,
+            bridge,
+            image_bridge,
+            spawn_robot,
+            RegisterEventHandler(
+                OnProcessExit(
+                    target_action=spawn_robot,
+                    on_exit=[spawn_box, arm_controller_spawner, gripper_controller_spawner],
+                )
+            ),
+        ]
+    )

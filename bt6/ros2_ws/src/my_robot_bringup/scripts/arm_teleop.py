@@ -68,7 +68,10 @@ class ArmTeleop(Node):
         traj = JointTrajectory()
         traj.joint_names = ['shoulder_joint', 'elbow_joint']
         point = JointTrajectoryPoint()
-        point.positions = [self.shoulder + s_delta, self.elbow + e_delta]
+        # Giới hạn trong biên độ khớp (±1.57 rad) để controller không từ chối trajectory
+        target_shoulder = max(-1.57, min(1.57, self.shoulder + s_delta))
+        target_elbow = max(-1.57, min(1.57, self.elbow + e_delta))
+        point.positions = [target_shoulder, target_elbow]
         point.time_from_start.sec = 0
         point.time_from_start.nanosec = 200000000 # 0.2s
         traj.points.append(point)
@@ -78,6 +81,7 @@ class ArmTeleop(Node):
         traj = JointTrajectory()
         traj.joint_names = ['left_finger_joint', 'right_finger_joint']
         point = JointTrajectoryPoint()
+        pos = max(0.0, min(0.25, pos))
         point.positions = [pos, pos]
         point.time_from_start.sec = 0
         point.time_from_start.nanosec = 200000000

@@ -36,18 +36,25 @@
 <inertial><origin xyz="0 0 0.05"/><mass value="0.5"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
 </link>
 <joint name="right_finger_joint" type="prismatic"><parent link="gripper_base"/><child link="f2"/><origin xyz="0 -0.005 0.015"/><axis xyz="0 -1 0"/><limit lower="0" upper="0.25" effort="1000" velocity="0.5"/></joint>
-<gazebo reference="arm_base"><material>Gazebo/Orange</material><self_collide>false</self_collide></gazebo>
-<gazebo reference="link1"><material>Gazebo/Orange</material><self_collide>false</self_collide></gazebo>
-<gazebo reference="link2"><material>Gazebo/Orange</material><self_collide>false</self_collide></gazebo>
-<gazebo reference="gripper_base"><material>Gazebo/Black</material><self_collide>false</self_collide></gazebo>
-<gazebo reference="f1"><material>Gazebo/Grey</material><mu1>100.0</mu1><mu2>100.0</mu2><kp>1000000.0</kp><kd>1.0</kd><minDepth>0.01</minDepth><maxVel>0.1</maxVel></gazebo>
-<gazebo reference="f2"><material>Gazebo/Grey</material><mu1>100.0</mu1><mu2>100.0</mu2><kp>1000000.0</kp><kd>1.0</kd><minDepth>0.01</minDepth><maxVel>0.1</maxVel></gazebo>
-<ros2_control name="GazeboSystem" type="system">
-<hardware><plugin>gazebo_ros2_control/GazeboSystem</plugin></hardware>
+<!-- Màu cho Gazebo Harmonic -->
+<gazebo reference="arm_base"><material><ambient>0.5 0.25 0 1</ambient><diffuse>1.0 0.5 0 1</diffuse></material><self_collide>false</self_collide></gazebo>
+<gazebo reference="link1"><material><ambient>0.5 0.25 0 1</ambient><diffuse>1.0 0.5 0 1</diffuse></material><self_collide>false</self_collide></gazebo>
+<gazebo reference="link2"><material><ambient>0.5 0.25 0 1</ambient><diffuse>1.0 0.5 0 1</diffuse></material><self_collide>false</self_collide></gazebo>
+<gazebo reference="gripper_base"><material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material><self_collide>false</self_collide></gazebo>
+<gazebo reference="f1"><material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.5 0.5 0.5 1</diffuse></material><mu1>100.0</mu1><mu2>100.0</mu2><kp>1000000.0</kp><kd>1.0</kd><minDepth>0.01</minDepth><maxVel>0.1</maxVel></gazebo>
+<gazebo reference="f2"><material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.5 0.5 0.5 1</diffuse></material><mu1>100.0</mu1><mu2>100.0</mu2><kp>1000000.0</kp><kd>1.0</kd><minDepth>0.01</minDepth><maxVel>0.1</maxVel></gazebo>
+
+<!-- ros2_control: Gazebo Harmonic dùng gz_ros2_control/GazeboSimSystem -->
+<ros2_control name="GazeboSimSystem" type="system">
+<hardware><plugin>gz_ros2_control/GazeboSimSystem</plugin></hardware>
 <joint name="shoulder_joint"><command_interface name="position"><param name="min">-1.57</param><param name="max">1.57</param></command_interface><state_interface name="position"/><state_interface name="velocity"/></joint>
 <joint name="elbow_joint"><command_interface name="position"><param name="min">-1.57</param><param name="max">1.57</param></command_interface><state_interface name="position"/><state_interface name="velocity"/></joint>
 <joint name="left_finger_joint"><command_interface name="position"><param name="min">0</param><param name="max">0.25</param></command_interface><state_interface name="position"/><state_interface name="velocity"/></joint>
 <joint name="right_finger_joint"><command_interface name="position"><param name="min">0</param><param name="max">0.25</param></command_interface><state_interface name="position"/><state_interface name="velocity"/></joint>
 </ros2_control>
-<gazebo><plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so"><parameters>$(find my_robot_bringup)/config/arm_controllers.yaml</parameters><robot_param>robot_description</robot_param><robot_param_node>robot_state_publisher</robot_param_node></plugin></gazebo>
+<gazebo>
+  <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+    <parameters>$(find my_robot_bringup)/config/arm_controllers.yaml</parameters>
+  </plugin>
+</gazebo>
 </robot>

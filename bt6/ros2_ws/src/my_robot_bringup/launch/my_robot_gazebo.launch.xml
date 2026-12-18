@@ -1,21 +1,30 @@
 <launch>
-    <let name="urdf_path" 
+    <!-- Bản XML launch tương đương my_robot_gazebo.launch.py (ROS 2 Jazzy + Gazebo Harmonic) -->
+    <let name="urdf_path"
          value="$(find-pkg-share my_robot_description)/urdf/my_robot.urdf.xacro" />
+    <let name="world_path"
+         value="$(find-pkg-share my_robot_bringup)/worlds/final_project.world" />
     <let name="rviz_config_path"
          value="$(find-pkg-share my_robot_bringup)/rviz/urdf_config.rviz" />
 
     <node pkg="robot_state_publisher" exec="robot_state_publisher">
         <param name="robot_description"
                value="$(command 'xacro $(var urdf_path)')" />
+        <param name="use_sim_time" value="true" />
     </node>
 
-    <include file="$(find-pkg-share gazebo_ros)/launch/gazebo.launch.py">
-     <arg name="world" value="$(find-pkg-share my_robot_bringup)/worlds/test_world.world" />
+    <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py">
+        <arg name="gz_args" value="-r -v 3 $(var world_path)" />
+        <arg name="on_exit_shutdown" value="true" />
     </include>
 
-    <node pkg="gazebo_ros" exec="spawn_entity.py"
-          args="-topic robot_description -entity my_robot" />
+    <node pkg="ros_gz_bridge" exec="parameter_bridge"
+          args="/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock /cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist /odom@nav_msgs/msg/Odometry[gz.msgs.Odometry /tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V /joint_states@sensor_msgs/msg/JointState[gz.msgs.Model /scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan /camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo" />
+    <node pkg="ros_gz_image" exec="image_bridge" args="/camera/image_raw" />
 
-    <node pkg="rviz2" exec="rviz2" output="screen" 
+    <node pkg="ros_gz_sim" exec="create"
+          args="-topic robot_description -name my_robot -x 0.0 -y 0.0 -z 0.1" />
+
+    <node pkg="rviz2" exec="rviz2" output="screen"
           args="-d $(var rviz_config_path)" />
 </launch>

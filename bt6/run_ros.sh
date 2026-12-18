@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Helper chạy ROS 2 trong WSL/Linux cho dự án my_robot (Humble + Gazebo Classic).
+# Helper chạy ROS 2 trong WSL/Linux cho dự án my_robot (Jazzy + Gazebo Harmonic).
 # Cách dùng: ./run_ros.sh <lệnh>
 #   build | simulate | robot | arm | arm-easy | arm-moveit | grasp <attach|detach>
 #   camera | install-camera | debug-cmd | test-move
@@ -7,7 +7,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WS_DIR="${SCRIPT_DIR}/ros2_ws"
-DISTRO="${ROS_DISTRO:-humble}"
+DISTRO="${ROS_DISTRO:-jazzy}"
 ROS_SETUP="/opt/ros/${DISTRO}/setup.bash"
 BUILD_PACKAGES=(my_robot_description my_robot_bringup my_robot_moveit_config)
 

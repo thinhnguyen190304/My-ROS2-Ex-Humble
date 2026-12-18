@@ -1,5 +1,5 @@
 <?xml version='1.0'?>
-<sdf version='1.6'>
+<sdf version='1.9'>
   <model name='practice_box'>
     <static>false</static>
     <link name='link'>
@@ -35,10 +35,9 @@
           <box><size>0.1 0.1 0.2</size></box>
         </geometry>
         <material>
-          <script>
-            <uri>file://media/materials/scripts/gazebo.material</uri>
-            <name>Gazebo/Red</name>
-          </script>
+          <ambient>0.5 0 0 1</ambient>
+          <diffuse>0.9 0.1 0.1 1</diffuse>
+          <specular>0.2 0.2 0.2 1</specular>
         </material>
       </visual>
     </link>
